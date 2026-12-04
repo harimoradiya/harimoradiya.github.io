@@ -1,0 +1,121 @@
+---
+// src/components/PrivacyPolicyPage.astro
+import Layout from '../layouts/Layout.astro';
+
+interface Props {
+  appName?: string;
+  lastUpdated?: string;
+}
+
+const { appName, lastUpdated = 'October 1, 2025' } = Astro.props;
+
+const pageTitle = appName
+  ? `Privacy Policy — ${appName}`
+  : 'Privacy Policy — Hari Moradiya Apps';
+
+const pageDescription = appName
+  ? `Privacy policy outlining data handling, analytics, and user protection for ${appName}, developed by Hari Moradiya.`
+  : 'Privacy policy outlining data handling, analytics, and user protection for mobile apps developed by Hari Moradiya.';
+
+const heading = appName ? `${appName} — Privacy Policy` : 'Privacy Policy';
+const introAppPhrase = appName
+  ? `the ${appName} mobile application ("App")`
+  : 'our mobile applications ("Apps")';
+const appTarget = appName ?? 'our Apps';
+const appSubject = appName ?? 'the Apps';
+const contactSubject = appName ?? 'our mobile applications';
+
+const policySections = [
+  {
+    title: 'Introduction',
+    content: `I am Hari Moradiya ("Hari Moradiya" or "I"), committed to protecting your privacy. This Privacy Policy explains how we collect and use your information through ${introAppPhrase}.`,
+  },
+  {
+    title: 'Data Privacy',
+    content: `We do not store or share any of the content you create with ${appTarget}. We understand that the content you create using our App is personal to you and we are committed to protecting your content and privacy.`,
+  },
+  {
+    title: 'User Privacy',
+    content: `We do not sell, trade, or otherwise transfer to outside parties your personally identifiable information. We do not collect or distribute any personal information (like name, address, debit or credit card, or any bank information) through ${appTarget}. That means we do not collect any kind of information transmitted through our network.`,
+  },
+  {
+    title: 'Children Privacy',
+    content: `You must be 4+ years of age or older to use ${appSubject}. We do not knowingly collect personal information from children under the age of 4. If you are a parent or guardian and you become aware that your child has provided us with personal information, please contact us immediately.`,
+  },
+  {
+    title: 'Advertising SDK',
+    content: `We use Google AdMob SDK and Facebook advertising SDK to show advertisements in ${appSubject}. These SDKs may collect and use information about your device, such as your IP address, device identifier, and advertising identifier. Please refer to the respective privacy policies of Google and Facebook for more information.`,
+  },
+  {
+    title: "App's Content Storage",
+    content:
+      'We use Firebase by Google to store necessary App content. We may update the contents on a regular basis from server storage. We do not collect or store any personal information in the content storage.',
+  },
+  {
+    title: 'Information We Automatically Collect',
+    content:
+      'Device Information: We may collect information about your mobile device, including its model, operating system type and version, unique identifiers, language, mobile network information, and the Internet Protocol (IP) address through which you accessed the Service.',
+  },
+  {
+    title: 'Analytical Data',
+    content:
+      'We may use third-party analytics tools, such as Firebase by Google for A/B testing, Crashlytics & Answers by Fabric for capturing crash reports and retention tracking. For example, we may record the frequency and scope of your use of the Service, the duration of your sessions, and interactions made with the Service interface.',
+  },
+  {
+    title: 'Customer Support',
+    content:
+      'When you request customer support, we ask for your email address and contact information so that we can get back to you regarding your feedback. You can contact us directly at harimoradiya123@gmail.com.',
+  },
+  {
+    title: 'Third-Party Services',
+    content:
+      'Please note that we are not responsible for the privacy practices of these third-party services, and you should review their privacy policies separately.',
+  },
+  {
+    title: 'Changes to this Privacy Policy',
+    content: `We reserve the right to update or modify this Privacy Policy at any time. Your continued use of ${appSubject} after any changes or revisions shall indicate your agreement with the terms of such revised policy.`,
+  },
+];
+---
+
+<Layout title={pageTitle} description={pageDescription}>
+  <div class="max-w-3xl mx-auto space-y-8">
+    <!-- Header -->
+    <div class="space-y-2 pb-6 border-b border-zinc-200/80 dark:border-zinc-800/80">
+      <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-zinc-900 dark:text-zinc-100">
+        {heading}
+      </h1>
+      <p class="text-xs font-mono text-zinc-500 dark:text-zinc-400">
+        Last Updated: {lastUpdated}
+      </p>
+    </div>
+
+    <!-- Sections -->
+    <div class="space-y-6">
+      {policySections.map((section) => (
+        <section class="p-6 rounded-2xl bg-white dark:bg-zinc-900/40 border border-zinc-200/80 dark:border-zinc-800/80 transition-colors">
+          <h2 class="text-lg font-bold text-zinc-900 dark:text-zinc-100 mb-2">
+            {section.title}
+          </h2>
+          <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+            {section.content}
+          </p>
+        </section>
+      ))}
+
+      <!-- Contact Info Box -->
+      <section class="p-6 rounded-2xl bg-zinc-900 text-zinc-100 dark:bg-zinc-900 dark:text-zinc-100 border border-zinc-800">
+        <h2 class="text-lg font-bold mb-2">Contact Information</h2>
+        <p class="text-sm text-zinc-300 leading-relaxed mb-4">
+          If you have any questions or concerns regarding this Privacy Policy or {contactSubject}, please reach out to:
+        </p>
+        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-zinc-800 text-emerald-400 font-mono text-sm font-medium">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+          </svg>
+          <span>harimoradiya123@gmail.com</span>
+        </div>
+      </section>
+    </div>
+  </div>
+</Layout>
